@@ -63,7 +63,7 @@ The bot opens the budget at the start of a poll. It closes the budget and syncs 
 
 ## Setup
 
-You need Node 26 or later and a running Actual Budget server. Keep your rules in a private folder. They hold your account IDs and real emails.
+You need Node 26 or later and a running Actual Budget server, version 26.12.0 or later. The tool signs in with a budget API key. Create it in Actual under **Settings → Security → API keys** and put it in `.env` as `ACTUAL_BUDGET_API_KEY`. Keep your rules in a private folder. They hold your account IDs and real emails.
 
 1. Make the config folder. Start from the files in `examples/`. Set your own Actual account IDs in `rules.json`.
 

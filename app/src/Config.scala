@@ -61,7 +61,7 @@ object Config {
     ActualConfig(
       env.optional("ACTUAL_BUDGET_DATA_DIR").getOrElse("./data"),
       env.required("ACTUAL_BUDGET_URL"),
-      env.required("ACTUAL_BUDGET_PASSWORD"),
+      env.required("ACTUAL_BUDGET_API_KEY"),
       env.required("ACTUAL_BUDGET_SYNC_ID"),
       env.isTrue("POLL_DEBUG")
     )

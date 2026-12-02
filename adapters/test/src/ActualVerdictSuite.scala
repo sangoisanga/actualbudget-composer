@@ -1,6 +1,6 @@
 package composer.adapters
 
-import composer.adapters.actual.ActualLedger
+import composer.adapters.actual.{ActualConfig, ActualLedger, ActualSession}
 import composer.adapters.facade.{Payee, PreviewEntry}
 import composer.domain.ImportVerdict
 import utest.*
@@ -27,6 +27,12 @@ object ActualVerdictSuite extends TestSuite {
         js.Dynamic.literal(id = "payee-be")
       ).map(_.asInstanceOf[Payee])
       ActualLedger.transferPayeesOf(payees) ==> Map("acct-cake" -> "payee-cake")
+    }
+
+    test("signs in with the API key as the session token") {
+      val options = ActualSession.initOptions(ActualConfig("./data", "http://localhost:5006", "key-1", "sync-1", isVerbose = false)).asInstanceOf[js.Dictionary[js.Any]]
+      options.get("sessionToken") ==> Some("key-1")
+      options.contains("password") ==> false
     }
   }
 }
