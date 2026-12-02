@@ -7,7 +7,7 @@ import composer.domain.{ImportVerdict, LedgerEntry}
 import scala.scalajs.js
 import scala.scalajs.js.JSConverters.*
 
-final case class ActualConfig(dataDir: String, serverUrl: String, password: String, syncId: String, isVerbose: Boolean)
+final case class ActualConfig(dataDir: String, serverUrl: String, apiKey: String, syncId: String, isVerbose: Boolean)
 
 object ActualLedger extends Ledger {
   def categoryIds: js.Promise[Map[String, String]] = js.async(js.await(ActualApi.getCategories()).map(category => category.name -> category.id).toMap)
@@ -55,12 +55,17 @@ object ActualLedger extends Ledger {
 final class ActualSession(config: ActualConfig) extends LedgerSession {
   def open(): js.Promise[Ledger] = js.async {
     NodeFs.mkdirSync(config.dataDir, js.Dynamic.literal(recursive = true))
-    js.await(ActualApi.init(js.Dynamic.literal(dataDir = config.dataDir, serverURL = config.serverUrl, password = config.password, verbose = config.isVerbose)))
+    js.await(ActualApi.init(ActualSession.initOptions(config)))
     js.await(ActualApi.downloadBudget(config.syncId))
     ActualLedger
   }
 
   def close(): js.Promise[Unit] = ActualApi.shutdown()
+}
+
+object ActualSession {
+  def initOptions(config: ActualConfig): js.Object =
+    js.Dynamic.literal(dataDir = config.dataDir, serverURL = config.serverUrl, sessionToken = config.apiKey, verbose = config.isVerbose)
 }
 
 final class DryRunLedger(log: Log) extends Ledger {
