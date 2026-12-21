@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1
+
+### Changed
+
+- Update `grammy` to 1.48.0, `croner` to 11.2.0, `google-auth-library` to 11.4.1, and `@googleapis/gmail` to 22.2.0.
+- Build with Mill 1.4.1.
+
 ## 2.0.0
 
 ### Breaking
