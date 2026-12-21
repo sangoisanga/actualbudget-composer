@@ -53,7 +53,7 @@ The code is Scala 3 on Scala.js, built with Mill. It links to one ES module, `di
 ## Stack
 
 - Scala 3.9 LTS, Scala.js 1.22 with ES module output, Node 26 or later.
-- Mill 1.3.1 through the `./mill` launcher.
+- Mill 1.4.1 through the `./mill` launcher.
 - `-deprecation -feature -Wunused:all -Werror` in every module.
 - Direct style with `js.Promise`, `js.async`, and `js.await`. No effect library.
 - Scala libraries: upickle and scala-java-time. Tests: utest.
