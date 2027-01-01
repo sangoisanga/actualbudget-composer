@@ -38,7 +38,7 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@actual-app/api": "^26.9.0",
+    "@actual-app/api": "^27.0.0",
     "@googleapis/gmail": "^22.0.1",
     "cheerio": "^1.2.0",
     "croner": "11.2.0",
